@@ -4,7 +4,7 @@
 
 OSC Dev M007 is a KiCad development board built around the CH32M007 servo controller chip. It was built for [OpenServoCore](https://github.com/OpenServoCore), an open smart-servo project.
 
-The CH32M007 is one 3 x 3 mm chip. It holds the microcontroller, the motor gate driver, the current-sense amplifier and a 5 V regulator. With six small MOSFETs, the chip drives a brushed servo motor (SG90 / MG90 class) or a small 3-phase BLDC. It also measures motor current and reads a potentiometer or an encoder. It talks on a three-wire servo bus (one data wire plus power and ground) in the [osc-native protocol](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md). This board spreads that circuit out on 50 x 50 mm for bench work. Every signal is on a labelled connector or test point, the motor connects to screw terminals and there is room to probe. This repository holds the KiCad project of the board. The firmware crate of the board is meant to go in a `firmware/` folder. This repository does not have that folder yet. [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
+The CH32M007 is one 3 x 3 mm chip. It holds the microcontroller, the motor gate driver, the current-sense amplifier and a 5 V regulator. With six small MOSFETs, the chip drives a brushed servo motor (SG90 / MG90 class) or a small 3-phase BLDC. It also measures motor current and reads a potentiometer or an encoder. It talks on a three-wire servo bus (one data wire plus power and ground) in the [osc-native protocol](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md). This board spreads that circuit out on 50 x 50 mm for bench work. Every signal is on a labelled connector or test point, the motor connects to screw terminals and there is room to probe. This repository holds the KiCad project of the board. A Rev. A board was built but was never tested in depth. The board has no firmware. The board is meant for future BLDC work. Its current sensing is not optimized. [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
 
 ![Front](hardware/docs/front.webp)
 ![Back](hardware/docs/back.webp)
@@ -17,7 +17,7 @@ KiCad renders of Rev. A, front and back.
 - Drives a brushed motor or a 3-phase BLDC, about 2 A continuous.
 - Hardware overcurrent trip at about 2.5-2.75 A, independent of firmware.
 - 6.5-15 V supply (2S or 3S LiPo) and a 5 V single-wire bus at up to 3 Mbaud.
-- Built by hand from 0805 passives, with an LCSC number on every part. The QFN needs a hotplate.
+- [OSC Dev V006](https://github.com/OpenServoCore/osc-dev-v006) is the board for servo work with the OpenServoCore firmware. This board has no firmware.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ KiCad renders of Rev. A, front and back.
 
 ### The 6.5 V floor
 
-The gate driver does not switch below about 6.5 V. This is a protection built into the chip. It does not mean that the board has a fault. On the 5 V from the LinkE, everything except the motor works. The MCU boots, the firmware can be flashed, the bus works and the sensors read. A 1S battery (4.2 V) can never drive the motor, so the minimum is 2S.
+The gate driver does not switch below about 6.5 V. This is a protection built into the chip. It does not mean that the board has a fault. The 5 V from the LinkE powers the logic and not the motor. A 1S battery (4.2 V) can never drive the motor, so the minimum is 2S.
 
 ### Power inputs
 
