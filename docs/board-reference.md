@@ -1,6 +1,6 @@
 # OSC Dev M007 board reference
 
-This file describes Rev. A. It lists the connectors and controls on the silkscreen and the design targets of the board. No Rev. A board has been built or tested, so every figure here is a design target.
+This file describes Rev. A. It lists the connectors and controls on the silkscreen and the design targets of the board. A Rev. A board was built but was never tested in depth, so every figure here is a design target.
 
 ## Board tour
 
@@ -29,7 +29,7 @@ Every connector is labelled on the silkscreen:
 | Controller | CH32M007E8U7 with a 48 MHz RISC-V MCU, gate driver, current-sense amplifier and 5 V regulator in one QFN-26 |
 | Supply | 6.5-15 V (2S/3S LiPo) |
 | Motor | Brushed H-bridge or 3-phase BLDC, about 2 A continuous / 3 A burst |
-| Current sense | Two 75 mOhm shunts, on-die amplifier, about 1 mA resolution |
+| Current sense | Two 75 mOhm shunts, on-die amplifier, about 1 mA resolution, not optimized |
 | Overcurrent | Hardware comparator trip at about 2.5-2.75 A |
 | Feedback | Potentiometer, analog/PWM encoder, NTC (onboard or external) |
 | Bus | Single-wire half-duplex, 5 V logic, 0.5-3 Mbaud |
@@ -39,4 +39,4 @@ The design rules in `hardware/osc-dev-m007.kicad_dru` follow the JLC06161H-3313 
 
 The six MOSFETs are three complementary N+P pairs. The MOSFETs are sized for roughly 2 A continuous and 3 A bursts. That is enough for SG90, MG90 and MG996R class servos. The hardware comparator is designed to cut the bridge at about 2.5-2.75 A on its own, with no firmware involved.
 
-The board measures motor current through two small shunt resistors and the built-in amplifier of the chip. The resolution is about 1 mA per ADC count. Thus the firmware can sense load and stall with no extra parts.
+The board measures motor current through two small shunt resistors and the built-in amplifier of the chip. The resolution is about 1 mA per ADC count. The current sensing is not optimized.
