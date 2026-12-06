@@ -57,7 +57,7 @@ With the jumper on `INT`, the onboard sensor reads the board temperature. For mo
 
 ### The bus
 
-All servos on the bus share one 5 V data wire plus power and ground. Each servo has its own address. The bus runs at up to 3 Mbaud. The bus speaks the OSC protocol. The [osc-protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) describes it. On the host side, a WCH-LinkE flashed with the [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) adapter firmware is the USB-to-bus interface.
+All servos on the bus share one 5 V data wire plus power and ground. Each servo has its own address. The bus runs at up to 3 Mbaud. The bus speaks the OSC protocol. The [osc-protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) describes it. On the host side, a WCH-LinkE flashed with the [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) adapter firmware is the USB-to-bus interface.
 
 ## Further reading
 
@@ -65,7 +65,7 @@ All servos on the bus share one 5 V data wire plus power and ground. Each servo 
 - [hardware/CHANGELOG.md](hardware/CHANGELOG.md) - the board revisions and their state.
 - [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) - the development board for the CH32V006.
 - [osc-protocol](https://github.com/OpenServoCore/osc-protocol) - the bus protocol.
-- [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) - the USB adapter for the bus.
+- [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) - the USB adapter for the bus.
 
 ## Contributing
 
